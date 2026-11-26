@@ -12,15 +12,15 @@
     "require": {
         "php": "^8.3",
         "intervention/image": "^3.11",
-        "laravel/framework": "^12.0|^13.0"
+        "laravel/framework": "^10.0|^11.0|^12.0|^13.0"
     },
     "suggest": {
         "ext-sodium": "Needed only to encrypt files at rest (media-kit.encryption)."
     },
     "require-dev": {
         "laravel/pint": "^1.30",
-        "orchestra/testbench": "^10.0|^11.0",
-        "pestphp/pest": "^4.0"
+        "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
+        "pestphp/pest": "^2.0|^3.0|^4.0"
     },
     "autoload": {
         "psr-4": {

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.13.0
+
+### Laravel 10 and 11
+
+- `laravel/framework` `^10.0|^11.0|^12.0|^13.0` (was `^12.0|^13.0`). The code needed no change:
+  the whole suite passes on Laravel 10.50 (Testbench 8, Pest 2), 11.57 and 12.
+- Dev: `orchestra/testbench` `^8.0|^9.0|^10.0|^11.0`, `pestphp/pest` `^2.0|^3.0|^4.0`.
+- Composer blocks Laravel 10 installs because of its security advisories; a Laravel 10 host keeps
+  the `audit` settings it already has.
+
 ## 1.12.0
 
 ### Poster and cover
