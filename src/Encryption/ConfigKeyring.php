@@ -18,6 +18,9 @@ use KandySoft\MediaKit\Exceptions\MediaKeyMissing;
  */
 final class ConfigKeyring implements KeyProvider
 {
+    /** SODIUM_CRYPTO_SECRETBOX_KEYBYTES; a number, so keys are checked without the sodium extension. */
+    public const KEY_BYTES = 32;
+
     public function __construct(private readonly Config $config) {}
 
     public function currentId(): string
@@ -40,7 +43,7 @@ final class ConfigKeyring implements KeyProvider
         $encoded = $this->keys()[$id] ?? throw MediaKeyMissing::id($id);
         $key = base64_decode($encoded, true);
 
-        if ($key === false || strlen($key) !== SODIUM_CRYPTO_SECRETBOX_KEYBYTES) {
+        if ($key === false || strlen($key) !== self::KEY_BYTES) {
             throw MediaKeyMissing::malformed($id);
         }
 

@@ -26,9 +26,15 @@ final class FileCipher
 {
     public const CHUNK = 65536;
 
-    private const HEADER = SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_HEADERBYTES;
+    /**
+     * SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_HEADERBYTES and _ABYTES, written as
+     * numbers: class constants are evaluated when the class is instantiated, so a
+     * sodium constant here would break every request on PHP built without sodium,
+     * encryption on or off. The sizes are fixed by libsodium (checked in the tests).
+     */
+    public const HEADER = 24;
 
-    private const OVERHEAD = SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_ABYTES;
+    public const OVERHEAD = 17;
 
     public function __construct(private readonly KeyProvider $keys) {}
 
@@ -149,6 +155,8 @@ final class FileCipher
      */
     public function rewrap(Envelope $envelope, string $keyId): Envelope
     {
+        self::ensureSodium();
+
         $fileKey = $this->unwrap($envelope);
         $rewrapped = $envelope->withKey($keyId, $this->wrap($fileKey, $keyId));
 

@@ -223,3 +223,20 @@ it('stores plain files on a schema that has not been migrated yet', function () 
 
     expect(app(MediaWriter::class)->ensureVariant($media, 50, 50, 'webp')->exists)->toBeTrue();
 });
+
+it('не потребує sodium, поки шифрування не ввімкнене: розміри libsodium записані числами', function () {
+    // Класи шифрування створюються контейнером на кожному запиті. Константа класу
+    // обчислюється при створенні об'єкта, тож посилання на SODIUM_* у ній валило б
+    // увесь застосунок на PHP без розширення sodium, навіть з вимкненим шифруванням.
+    expect(\KandySoft\MediaKit\Encryption\FileCipher::HEADER)->toBe(SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_HEADERBYTES)
+        ->and(\KandySoft\MediaKit\Encryption\FileCipher::OVERHEAD)->toBe(SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_ABYTES)
+        ->and(\KandySoft\MediaKit\Encryption\ConfigKeyring::KEY_BYTES)->toBe(SODIUM_CRYPTO_SECRETBOX_KEYBYTES);
+
+    foreach ([\KandySoft\MediaKit\Encryption\FileCipher::class, \KandySoft\MediaKit\Encryption\ConfigKeyring::class] as $class) {
+        $source = file_get_contents((new ReflectionClass($class))->getFileName());
+
+        expect($source)->not->toMatch('/const\s+\w+\s*=\s*\\\\?SODIUM_/');
+    }
+
+    expect(app(\KandySoft\MediaKit\Encryption\FileCipher::class))->toBeInstanceOf(\KandySoft\MediaKit\Encryption\FileCipher::class);
+});

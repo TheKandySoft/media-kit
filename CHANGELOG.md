@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.13.1
+
+### Works on PHP without sodium while encryption is off
+
+- `FileCipher::HEADER` / `OVERHEAD` and `ConfigKeyring::KEY_BYTES` are numbers (24, 17, 32) instead of
+  `SODIUM_*` constants. A class constant is evaluated when the object is created, and the container
+  creates `FileCipher` for every disk, so on PHP built without the sodium extension every request
+  failed with "Undefined constant SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_HEADERBYTES", even
+  with encryption off. Sodium is now needed only when a file is actually encrypted, decrypted or
+  rewrapped (`rewrap()` checks it too).
+
 ## 1.13.0
 
 ### Laravel 10 and 11
